@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Financeiro • Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container">
+      <h1>Painel Financeiro</h1>
+      <div id="usuario-area" class="usuario-area">
+        <!-- conteúdo preenchido por JS: login / botão logout / nome -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- COLUNA ESQUERDA: formulário de transações e resumo -->
+    <section class="col-esquerda">
+
+      <!-- RESUMO -->
+      <div class="resumo">
+        <div class="card">
+          <h4>Ganhos</h4>
+          <p id="ganhos">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h4>Gastos</h4>
+          <p id="gastos">R$ 0,00</p>
+        </div>
+        <div class="card destaque">
+          <h4>Saldo</h4>
+          <p id="saldo">R$ 0,00</p>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO -->
+      <div class="box">
+        <h3>Adicionar transação</h3>
+        <form id="form-transacao">
+          <select id="tipo">
+            <option value="ganho">Ganho</option>
+            <option value="gasto">Gasto</option>
+          </select>
+
+          <input id="descricao" placeholder="Descrição" required />
+          <input id="categoria" placeholder="Categoria (ex: Vendas)" />
+          <input id="valor" type="number" step="0.01" placeholder="Valor (ex: 150.00)" required />
+          <input id="data" type="date" />
+
+          <button type="submit">Salvar</button>
+        </form>
+      </div>
+
+      <!-- TABELA -->
+      <div class="box">
+        <h3>Transações</h3>
+        <div class="tabela-wrapper">
+          <table id="tabela">
+            <thead>
+              <tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: filtros e gráficos -->
+    <aside class="col-direita">
+      <div class="box">
+        <h3>Filtros</h3>
+        <label>Mês <select id="filtro-mes"></select></label>
+        <label>Ano <select id="filtro-ano"></select></label>
+        <button id="botao-filtrar">Filtrar</button>
+      </div>
+
+      <div class="box">
+        <h3>Receitas x Despesas (por dia)</h3>
+        <canvas id="graf-linha"></canvas>
+      </div>
+
+      <div class="box">
+        <h3>Por categoria</h3>
+        <canvas id="graf-pizza"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL LOGIN / REGISTRO quando não autenticado -->
+  <div id="modal-auth" class="modal">
+    <div class="modal-conteudo">
+      <h2>Entrar</h2>
+      <form id="form-login">
+        <input id="login-email" type="email" placeholder="Email" required />
+        <input id="login-senha" type="password" placeholder="Senha" required />
+        <button type="submit">Entrar</button>
+      </form>
+
+      <hr />
+
+      <h2>Registrar</h2>
+      <form id="form-registro">
+        <input id="reg-nome" placeholder="Nome" />
+        <input id="reg-email" type="email" placeholder="Email" required />
+        <input id="reg-senha" type="password" placeholder="Senha" required />
+        <button type="submit">Registrar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
